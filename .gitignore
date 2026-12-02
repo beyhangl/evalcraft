@@ -45,3 +45,8 @@ docs/strategy/
 docs/launch/
 docs/blog/
 .claude/settings.local.json
+
+# Private business material kept next to the code (never publish)
+launch/14-day-profit-plan.md
+research/2026-10-23-refund-pilot-prospects/
+research/**/refund-demo/**/*.sqlite

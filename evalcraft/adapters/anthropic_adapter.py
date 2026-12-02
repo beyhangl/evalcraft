@@ -57,16 +57,21 @@ _MODEL_PRICING: PriceTable = {
     # Entries are (input, output) USD per million tokens, optionally followed by
     # the cache-read and cache-write multipliers when they differ from the
     # Anthropic defaults (0.1x / 1.25x). Verified against Anthropic's pricing
-    # page on 2026-10-05. An id also covers its dated snapshots.
+    # page on 2026-12-02. An id also covers its dated snapshots.
     # Claude 5.x
+    "claude-fable-5-2": (8.00, 40.00, 0.025, 1.25),
+    "claude-mythos-5-2": (8.00, 40.00, 0.025, 1.25),
     "claude-fable-5-1": (10.00, 50.00, 0.025, 1.25),
     "claude-mythos-5-1": (10.00, 50.00, 0.025, 1.25),
     "claude-fable-5": (10.00, 50.00),
     "claude-mythos-5": (10.00, 50.00),
     "claude-opus-5-5": (4.00, 20.00, 0.05, 1.25),
     "claude-opus-5": (5.00, 25.00),
-    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-sonnet-5-5": (2.00, 10.00, 0.05, 1.25),
     "claude-sonnet-5": (2.00, 10.00),
+    # Haiku 5.5 is priced 5x for prompts over 100,000 tokens. This table has no
+    # per-request tiers, so those long prompts are under-counted here.
+    "claude-haiku-5-5": (0.10, 0.50),
     # Claude 4.x
     "claude-opus-4-8": (5.00, 25.00),
     "claude-opus-4-7": (5.00, 25.00),

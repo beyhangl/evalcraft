@@ -24,7 +24,7 @@ ANTHROPIC_SOURCE = "https://platform.claude.com/docs/en/about-claude/model-depre
 OPENAI_SOURCE = "https://developers.openai.com/api/docs/deprecations"
 
 #: When the calendar below was last checked against the providers' pages.
-CALENDAR_DATE = date(2026, 10, 5)
+CALENDAR_DATE = date(2026, 12, 2)
 
 
 @dataclass(frozen=True)
@@ -42,6 +42,8 @@ def _entries(models: str, retires_on: str, source: str, replacement: str | None 
 
 RETIREMENTS: tuple[Retirement, ...] = (
     # Anthropic
+    *_entries("claude-opus-4-5 claude-opus-4-5-20251101", "2027-01-22",
+              ANTHROPIC_SOURCE, "claude-opus-5-5"),
     *_entries("claude-sonnet-4-5 claude-sonnet-4-5-20250929", "2026-11-30",
               ANTHROPIC_SOURCE, "claude-sonnet-5-5"),
     *_entries("claude-opus-4-1 claude-opus-4-1-20250805", "2026-08-05",
@@ -60,8 +62,15 @@ RETIREMENTS: tuple[Retirement, ...] = (
     *_entries("claude-1.0 claude-1.1 claude-1.2 claude-1.3 claude-instant-1.0 "
               "claude-instant-1.1 claude-instant-1.2", "2024-11-06", ANTHROPIC_SOURCE),
     # OpenAI
-    *_entries("gpt-5.3-codex gpt-5.1 gpt-5.4-nano", "2027-04-01", OPENAI_SOURCE),
-    *_entries("gpt-5-2025-08-07 gpt-5-mini-2025-08-07 gpt-5-nano-2025-08-07 "
+    *_entries("gpt-5.3-codex gpt-5.1", "2027-04-01", OPENAI_SOURCE, "gpt-6.2-sol"),
+    *_entries("gpt-5.4-nano", "2027-04-01", OPENAI_SOURCE, "gpt-6-luna"),
+    *_entries("gpt-5.5-cyber-preview", "2027-02-01", OPENAI_SOURCE),
+    *_entries("gpt-4o-2024-08-06 gpt-4o-2024-11-20 gpt-4o-mini-2024-07-18 "
+              "gpt-4.1-2025-04-14 gpt-4.1-mini-2025-04-14", "2027-01-14",
+              OPENAI_SOURCE, "gpt-6-luna"),
+    # The base ids retire with their snapshots.
+    *_entries("gpt-5 gpt-5-mini gpt-5-nano gpt-5-pro o3 o3-pro "
+              "gpt-5-2025-08-07 gpt-5-mini-2025-08-07 gpt-5-nano-2025-08-07 "
               "gpt-5-pro-2025-10-06 o3-2025-04-16 o3-pro-2025-06-10",
               "2026-12-11", OPENAI_SOURCE),
     *_entries("gpt-3.5-turbo-0125 gpt-4-0613 gpt-4-1106-preview gpt-4-turbo-2024-04-09 "

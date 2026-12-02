@@ -55,6 +55,23 @@ agent broke something, which is the first thing people want to know.
   them. Cassettes are larger. Older cassettes still play back, rebuilt from the
   recorded text.
 
+### Data refresh (2026-12-02)
+- **Prices** checked against the providers' pricing pages on 2026-12-02. New:
+  Claude Fable 5.2 and Mythos 5.2 ($8/$40), Claude Haiku 5.5 ($0.10/$0.50),
+  GPT-6.2 Astra ($8/$40), GPT-6.2 Sol ($2/$10), GPT-6.1 Terra ($1/$5) and
+  GPT-5.5 Pro ($30/$180). Changed: GPT-5.6 Sol's promotion ended ($5/$30, was
+  $4/$20), GPT-5.2 Pro is $21/$168 (was $10.50/$84), Claude Sonnet 5.5 reads
+  cache at 0.05x, and GPT-4o and GPT-4o mini read cache at 0.5x (was billed at
+  0.25x). Haiku 5.5 costs 5x for prompts over 100,000 tokens, which the table
+  can't express, so those calls are under-counted.
+- **Retirement calendar** checked on 2026-12-02. New: Claude Opus 4.5 retires
+  2027-01-22. The dated GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini snapshots
+  retire 2027-01-14. `gpt-5.5-cyber-preview` retires 2027-02-01. The base ids
+  `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3` and `o3-pro` shut down
+  on 2026-12-11 with their snapshots (only the snapshots were listed before).
+  Replacements are now named for the GPT-5.1, GPT-5.3 Codex and GPT-5.4 nano
+  shutdowns.
+
 ### Fixed
 - Playback blocks and restores both `httpx` and `httpx2` transports, covering
   current provider SDKs while retaining legacy SDK support. HTTP-mocked tests
