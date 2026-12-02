@@ -98,8 +98,8 @@ without being told your current model set:
 ```
   CRITICAL  [model_shut_down] 'o3-mini-2025-01-31' was shut down by its provider on
             2026-10-23. This recording can't be re-recorded or checked against a live run.
-  WARNING   [model_retiring] 'claude-sonnet-4-5-20250929' retires on 2026-11-30 (56 days).
-            Its replacement is 'claude-sonnet-5-5'.
+  WARNING   [model_retiring] 'claude-opus-4-5-20251101' retires on 2027-01-22 (51 days).
+            Its replacement is 'claude-opus-5-5'.
 ```
 
 An entry covers the listed id and its dated snapshots (`o1` covers

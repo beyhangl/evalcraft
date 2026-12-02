@@ -55,18 +55,22 @@ from evalcraft.playback.registry import was_played_back
 _MODEL_PRICING: PriceTable = {
     # Entries are (input, output) USD per million tokens, optionally followed by
     # the cached-input and cache-write multipliers when they differ from the
-    # OpenAI defaults. Verified against OpenAI's pricing page on 2026-10-05.
+    # OpenAI defaults. Verified against OpenAI's pricing page on 2026-12-02.
     # GPT-6 (always reasoning)
+    "gpt-6.2-astra": (8.00, 40.00, 0.05, 1.25),
+    "gpt-6.2-sol": (2.00, 10.00, 0.05, 1.25),
     "gpt-6-astra": (10.00, 50.00, 0.10, 1.25),
     "gpt-6.1-sol": (2.00, 10.00, 0.05, 1.25),
+    "gpt-6.1-terra": (1.00, 5.00, 0.05, 1.25),
     "gpt-6-sol": (2.00, 10.00, 0.10, 1.25),
     "gpt-6-luna": (0.10, 0.50, 0.10, 1.25),
-    # GPT-5.6 (gpt-5.6-sol is at a promotional price through at least 2026-11-21)
-    "gpt-5.6-sol": (4.00, 20.00, 0.10, 1.25),
+    # GPT-5.6
+    "gpt-5.6-sol": (5.00, 30.00, 0.10, 1.25),
     "gpt-5.6-terra": (2.00, 12.00, 0.10, 1.25),
     "gpt-5.6-luna": (0.20, 1.20, 0.10, 1.25),
     # GPT-5.5
     "gpt-5.5": (5.00, 30.00, 0.10, 1.00),
+    "gpt-5.5-pro": (30.00, 180.00),
     # GPT-5.4
     "gpt-5.4": (2.50, 15.00, 0.10, 1.00),
     "gpt-5.4-mini": (0.75, 4.50, 0.10, 1.00),
@@ -76,7 +80,7 @@ _MODEL_PRICING: PriceTable = {
     "gpt-5.3-codex": (1.75, 14.00, 0.10, 1.00),
     # GPT-5.2
     "gpt-5.2": (1.75, 14.00, 0.10, 1.00),
-    "gpt-5.2-pro": (10.50, 84.00),
+    "gpt-5.2-pro": (21.00, 168.00),
     # GPT-5.1
     "gpt-5.1-codex-mini": (0.25, 2.00, 0.10, 1.00),
     "gpt-5.1": (1.25, 10.00, 0.10, 1.00),
@@ -90,8 +94,8 @@ _MODEL_PRICING: PriceTable = {
     "gpt-4.1-mini": (0.40, 1.60),
     "gpt-4.1-nano": (0.10, 0.40),
     # GPT-4o (legacy)
-    "gpt-4o": (2.50, 10.00),
-    "gpt-4o-mini": (0.15, 0.60),
+    "gpt-4o": (2.50, 10.00, 0.50, 1.00),
+    "gpt-4o-mini": (0.15, 0.60, 0.50, 1.00),
     # GPT-4 (legacy)
     "gpt-4-turbo": (10.00, 30.00),
     "gpt-4-1106-preview": (10.00, 30.00),
