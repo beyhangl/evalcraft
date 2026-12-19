@@ -247,7 +247,7 @@ class TestRetirementCalendar:
         assert find_retirement("o1-2024-12-17").model == "o1"
         assert find_retirement("o1-mini").model == "o1-mini"
         assert find_retirement("gpt-4o") is None
-        assert find_retirement("gpt-5") is None
+        assert find_retirement("gpt-5.5") is None
         assert find_retirement("gpt-5.1-codex").model == "gpt-5.1-codex"
         assert find_retirement("claude-sonnet-4-5-20250929").replacement == "claude-sonnet-5-5"
         assert find_retirement("claude-sonnet-4-5@20250929").model == "claude-sonnet-4-5-20250929"

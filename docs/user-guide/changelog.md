@@ -34,6 +34,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and
 - The optional Pactrun bridge and synthetic refund example are documented in
   the README. Policy replay evaluates saved observations; playback reruns code.
 
+### Data refresh (2026-12-02)
+- Prices for Claude Fable 5.2, Mythos 5.2 and Haiku 5.5, GPT-6.2 Astra and Sol, GPT-6.1 Terra and GPT-5.5 Pro. GPT-5.6 Sol, GPT-5.2 Pro, Sonnet 5.5 cache reads and GPT-4o cache reads corrected.
+- Retirement calendar: Claude Opus 4.5 (2027-01-22), dated GPT-4o and GPT-4.1 snapshots (2027-01-14), and the base `gpt-5`, `o3` family ids (2026-12-11).
+
 ---
 
 ## [0.12.0] — 2026-10-05
